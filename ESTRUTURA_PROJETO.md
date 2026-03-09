@@ -98,13 +98,6 @@ api-gerenciamento-de-pedidos/
 - ✅ Configuração segura de credenciais
 - ✅ Documentação de setup
 
-### 4. Documentação
-
-- ✅ QUICK_START.md para começar rápido
-- ✅ AUTENTICACAO_RESUMO.md detalhado
-- ✅ MONGODB_ATLAS_SETUP.md passo-a-passo
-- ✅ Exemplos de requisições em JSON
-
 ## 📊 Endpoints da API
 
 ### 🔓 Autenticação (Públicos)
@@ -130,20 +123,6 @@ GET    /order/:orderId                Obter pedido por ID
 GET    /order/list                    Listar todos os pedidos
 PATCH  /order/:orderId                Atualizar pedido
 DELETE /order/:orderId                Deletar pedido
-```
-
-## 🔐 Como Funciona
-
-```
-1. Usuário se registra → Senha é hasheada → Token JWT é gerado
-
-2. Usuário faz login → Senha é verificada → Novo token é gerado
-
-3. Usuário envia token no header Authorization: Bearer <token>
-
-4. Middleware valida o token → Request é processada
-
-5. Token expira em 7 dias → Usuário precisa fazer login novamente
 ```
 
 ## 💾 Banco de Dados
@@ -214,17 +193,6 @@ curl -X POST http://localhost:3000/order \
   -H "Authorization: Bearer <seu_token>" ...
 ```
 
-## 📚 Arquivos de Referência
-
-| Arquivo                 | Descrição                |
-| ----------------------- | ------------------------ |
-| QUICK_START.md          | Começar em 5 minutos     |
-| AUTENTICACAO_RESUMO.md  | Detalhes de autenticação |
-| MONGODB_ATLAS_SETUP.md  | Setup MongoDB Atlas      |
-| README.md               | Documentação completa    |
-| auth-test-examples.json | Exemplos com JWT         |
-| test-examples.json      | Exemplos de pedidos      |
-
 ## ✨ Diferenciais
 
 ✅ **Autenticação segura** com JWT e senha hasheada
@@ -237,5 +205,3 @@ curl -X POST http://localhost:3000/order \
 ✅ **Transformação de dados** automática
 
 ---
-
-**Projeto pronto para produção! 🎉**
