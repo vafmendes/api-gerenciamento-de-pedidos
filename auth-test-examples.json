@@ -1,0 +1,194 @@
+{
+  "info": "Exemplos de requisições para testar a API com autenticação JWT",
+  "base_url": "http://localhost:3000",
+  "importante": "Todos os endpoints de /order agora requerem token JWT no header Authorization",
+
+  "auth_endpoints": {
+    "register": {
+      "metodo": "POST",
+      "url": "/auth/register",
+      "descricao": "Registrar novo usuário - PUBLICO",
+      "body": {
+        "name": "João Silva",
+        "email": "joao@example.com",
+        "password": "senha123",
+        "passwordConfirm": "senha123"
+      },
+      "response": {
+        "message": "Usuário registrado com sucesso",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "user": {
+          "id": "507f1f77bcf86cd799439011",
+          "name": "João Silva",
+          "email": "joao@example.com",
+          "role": "user"
+        }
+      }
+    },
+
+    "login": {
+      "metodo": "POST",
+      "url": "/auth/login",
+      "descricao": "Fazer login - PUBLICO",
+      "body": {
+        "email": "joao@example.com",
+        "password": "senha123"
+      },
+      "response": {
+        "message": "Login realizado com sucesso",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "user": {
+          "id": "507f1f77bcf86cd799439011",
+          "name": "João Silva",
+          "email": "joao@example.com",
+          "role": "user"
+        }
+      }
+    },
+
+    "get_profile": {
+      "metodo": "GET",
+      "url": "/auth/me",
+      "descricao": "Obter perfil do usuário logado - PROTEGIDO",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      },
+      "response": {
+        "message": "Perfil recuperado com sucesso",
+        "user": {
+          "id": "507f1f77bcf86cd799439011",
+          "name": "João Silva",
+          "email": "joao@example.com",
+          "role": "user",
+          "isActive": true,
+          "createdAt": "2024-03-09T10:30:00.000Z"
+        }
+      }
+    },
+
+    "update_profile": {
+      "metodo": "PATCH",
+      "url": "/auth/me",
+      "descricao": "Atualizar perfil - PROTEGIDO",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      },
+      "body": {
+        "name": "João Silva Atualizado",
+        "email": "joao.novo@example.com"
+      },
+      "response": {
+        "message": "Perfil atualizado com sucesso",
+        "user": {
+          "id": "507f1f77bcf86cd799439011",
+          "name": "João Silva Atualizado",
+          "email": "joao.novo@example.com",
+          "role": "user"
+        }
+      }
+    },
+
+    "change_password": {
+      "metodo": "POST",
+      "url": "/auth/change-password",
+      "descricao": "Alterar senha - PROTEGIDO",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      },
+      "body": {
+        "currentPassword": "senha123",
+        "newPassword": "novaSenha456",
+        "passwordConfirm": "novaSenha456"
+      },
+      "response": {
+        "message": "Senha alterada com sucesso"
+      }
+    }
+  },
+
+  "order_endpoints_com_jwt": {
+    "criar_pedido": {
+      "metodo": "POST",
+      "url": "/order",
+      "descricao": "Criar novo pedido - PROTEGIDO (requer token)",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "numeroPedido": "v10089015vdb-01",
+        "valorTotal": 10000,
+        "dataCriacao": "2023-07-19T12:24:11.5299601+00:00",
+        "items": [
+          {
+            "idItem": "2434",
+            "quantidadeItem": 1,
+            "valorItem": 1000
+          }
+        ]
+      }
+    },
+
+    "obter_pedido": {
+      "metodo": "GET",
+      "url": "/order/v10089015vdb",
+      "descricao": "Obter pedido específico - PROTEGIDO (requer token)",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      }
+    },
+
+    "listar_pedidos": {
+      "metodo": "GET",
+      "url": "/order/list",
+      "descricao": "Listar todos os pedidos com paginação - PROTEGIDO (requer token)",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ5..."
+      },
+      "query_params": {
+        "page": "1",
+        "limit": "10"
+      }
+    },
+
+    "atualizar_pedido": {
+      "metodo": "PATCH",
+      "url": "/order/v10089015vdb",
+      "descricao": "Atualizar pedido - PROTEGIDO (requer token)",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "value": 15000
+      }
+    },
+
+    "deletar_pedido": {
+      "metodo": "DELETE",
+      "url": "/order/v10089015vdb",
+      "descricao": "Deletar pedido - PROTEGIDO (requer token)",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      }
+    }
+  },
+
+  "fluxo_completo": {
+    "passo1": "Registre um novo usuário em POST /auth/register",
+    "passo2": "Copie o token retornado",
+    "passo3": "Use o token em todos os endpoints de /order adicionando no header: Authorization: Bearer <seu_token>",
+    "passo4": "O token expira em 7 dias (ou conforme JWT_EXPIRE no .env)",
+    "passo5": "Quando expirar, faça login novamente em POST /auth/login para obter um novo token",
+    "exemplo_header": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjUwN2YxZjc3YmNmODZjZDc5OTQzOTAxMSIsImVtYWlsIjoiam9hb0BleGFtcGxlLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzEwMDI1NDAwLCJleHAiOjE3MTA2MzAyMDB9.xyz..."
+  },
+
+  "copiando_token_do_postman": [
+    "1. Faça a requisição POST /auth/login",
+    "2. Copie o token do campo 'token' na response",
+    "3. Vá para qualquer outro endpoint que protegido",
+    "4. Clique em Headers",
+    "5. Adicione uma nova linha com Key: 'Authorization' e Value: 'Bearer SEU_TOKEN_AQUI'",
+    "6. Clique em Send"
+  ]
+}

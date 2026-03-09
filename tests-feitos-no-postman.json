@@ -1,0 +1,143 @@
+{
+  "info": "Exemplos de requisições para testar a API de Gerenciamento de Pedidos",
+  "base_url": "http://localhost:3000",
+
+  "criar_pedido": {
+    "metodo": "POST",
+    "url": "/order",
+    "exemplo_1": {
+      "descricao": "Criar pedido simples com 1 item",
+      "body": {
+        "numeroPedido": "v10089015vdb-01",
+        "valorTotal": 10000,
+        "dataCriacao": "2026-03-08T12:24:11.5299601+00:00",
+        "items": [
+          {
+            "idItem": "2434",
+            "quantidadeItem": 1,
+            "valorItem": 1000
+          }
+        ]
+      }
+    },
+    "exemplo_2": {
+      "descricao": "Criar pedido com múltiplos items",
+      "body": {
+        "numeroPedido": "v10089016vdb-01",
+        "valorTotal": 25000,
+        "dataCriacao": "2026-03-08T14:30:00.000Z",
+        "items": [
+          {
+            "idItem": "2434",
+            "quantidadeItem": 2,
+            "valorItem": 10000
+          },
+          {
+            "idItem": "5678",
+            "quantidadeItem": 1,
+            "valorItem": 5000
+          }
+        ]
+      }
+    }
+  },
+
+  "obter_pedido": {
+    "metodo": "GET",
+    "url": "/order/:orderId",
+    "exemplos": [
+      {
+        "descricao": "Obter pedido específico",
+        "url": "/order/v10089015vdb"
+      },
+      {
+        "descricao": "Obter outro pedido",
+        "url": "/order/v10089016vdb"
+      }
+    ]
+  },
+
+  "listar_pedidos": {
+    "metodo": "GET",
+    "url": "/order/list",
+    "exemplos": [
+      {
+        "descricao": "Listar todos os pedidos (padrão: página 1, 10 itens)",
+        "url": "/order/list"
+      },
+      {
+        "descricao": "Listar página 2 com 5 itens por página",
+        "url": "/order/list?page=2&limit=5"
+      },
+      {
+        "descricao": "Listar 20 itens na primeira página",
+        "url": "/order/list?page=1&limit=20"
+      }
+    ]
+  },
+
+  "atualizar_pedido": {
+    "metodo": "PATCH",
+    "url": "/order/:orderId",
+    "exemplo_1": {
+      "descricao": "Atualizar apenas o valor total",
+      "url": "/order/v10089015vdb",
+      "body": {
+        "value": 15000
+      }
+    },
+    "exemplo_2": {
+      "descricao": "Atualizar items do pedido",
+      "url": "/order/v10089015vdb",
+      "body": {
+        "items": [
+          {
+            "productId": 2434,
+            "quantity": 3,
+            "price": 5000
+          }
+        ]
+      }
+    },
+    "exemplo_3": {
+      "descricao": "Atualizar valor e items",
+      "url": "/order/v10089016vdb",
+      "body": {
+        "value": 50000,
+        "items": [
+          {
+            "productId": 2434,
+            "quantity": 2,
+            "price": 20000
+          },
+          {
+            "productId": 5678,
+            "quantity": 1,
+            "price": 10000
+          }
+        ]
+      }
+    }
+  },
+
+  "deletar_pedido": {
+    "metodo": "DELETE",
+    "url": "/order/:orderId",
+    "exemplos": [
+      {
+        "descricao": "Deletar pedido específico",
+        "url": "/order/v10089015vdb"
+      },
+      {
+        "descricao": "Deletar outro pedido",
+        "url": "/order/v10089016vdb"
+      }
+    ]
+  },
+
+  "health_check": {
+    "metodo": "GET",
+    "url": "/health",
+    "descricao": "Verifica se a API está funcionando"
+  }
+}
